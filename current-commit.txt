@@ -1,0 +1,4 @@
+fist project setup route / database 
+- add : menambha folder BackEnd projek menggunakan Gin-Gonic ( golang ) + aws dynamo setup projek 
+- add : menambha FrontEnd Folder with solid js ( typescript ) + router + tailwindcss + solid icon , menggunakan runtime `bun`
+-add : login and register di back dan front

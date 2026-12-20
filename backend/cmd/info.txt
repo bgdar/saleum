@@ -1,0 +1,3 @@
+
+
+ beberapa file golang yang di jalana secra terpisah ,akan di masukan ke cmd folder/file

@@ -1,0 +1,15 @@
+version: "3"
+
+tasks:
+  migrated:
+    desc: Menjalankan migrated db pertama kali ke aws di backend
+    dir: backend
+    cmds:
+      - go run ./cmd/migrated/main.go
+
+  build: docker compose
+
+dev:
+  desc: Menjalankan dengan auto-reload (jika pakai air)
+  cmds:
+    - air

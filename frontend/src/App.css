@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+
+@theme {
+  --color-main: var(--bg-main);
+  --color-surface: var(--bg-surface);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-ink: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border-color);
+}
+
+
+@layer base {
+     /* TEMA TERANG */
+  :root {
+    --bg-main: #FFFBE6;        /* Cream hangat untuk background utama */
+    --bg-surface: #FFFFFF;     /* Putih bersih untuk card / modal */
+    --primary: #347928;        /* Forest Green untuk tombol utama & header */
+    --secondary: #C0EBA6;      /* Mint Green untuk badge, hover, & border */
+    --accent: #FCCD2A;         /* Golden Yellow untuk highlight & CTA sekunder */
+    
+    /* Warna Teks & Garis (Disesuaikan agar kontras terbaca) */
+    --text-main: #1A2E18;      /* Hijau sangat gelap (pengganti hitam pekat) */
+    --text-muted: #4E664B;     /* Hijau keabu-abuan untuk subteks */
+    --border-color: #D5E8C8;   /* Garis tipis senada dengan secondary */
+  }
+
+     /* TEMA GELAP */
+  [data-theme="dark"] {
+    --bg-main: #0F1A11;        /* Hijau hutan malam sangat gelap */
+    --bg-surface: #17271A;     /* Hijau gelap lembut untuk card / navbar */
+    --primary: #57B847;        /* Hijau lebih cerah agar menyala di background gelap */
+    --secondary: #244721;      /* Hijau lumut gelap untuk badge & background hover */
+    --accent: #FAD02C;         /* Kuning hangat yang tetap kontras tanpa menyilaukan */
+    
+    /* Warna Teks & Garis */
+    --text-main: #F4F9F0;      /* Putih kehijauan lembut (nyaman di mata) */
+    --text-muted: #9EB89B;     /* Hijau sage redup untuk subteks */
+    --border-color: #263E28;   /* Garis pembatas gelap yang halus */
+  }
+}
+

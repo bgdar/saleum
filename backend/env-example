@@ -1,0 +1,9 @@
+# AWS Database ( lebih banyak )
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_REGION="us-east-1"
+
+
+# gak jadu supabase 
+# NEXT_PUBLIC_SUPABASE_URL=
+# NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
