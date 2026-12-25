@@ -1,7 +1,9 @@
+import { useLocation } from "@solidjs/router";
 import { createSignal, Show } from "solid-js";
 
 interface AuthFormProps {
-  currentObjeck: "user" | "toko", // User / Toko 
+  // *Bgdar : next admin
+  currentObjeck: "user" | "toko" | "admin", // User / Toko 
   mode: "login" | "register";
   onSubmit: (data: { username: string; password: string; storeName?: string }) => Promise<void>;
   isLoading?: boolean;
@@ -14,6 +16,16 @@ export function AuthForm(props: AuthFormProps) {
   const [storeName, setStoreName] = createSignal("");
 
   const isRegister = () => props.mode === "register";
+
+  let location  = useLocation(); 
+
+  // jika login ganti register dan sebalinya
+const linkConnected = 
+  location.pathname.endsWith("/login")
+    ? location.pathname.replace(/\/login$/, "/register")
+    : location.pathname.replace(/\/register$/, "/login");
+
+
 
   const handleSubmit = async (e: SubmitEvent) => {
     e.preventDefault();
@@ -42,7 +54,7 @@ export function AuthForm(props: AuthFormProps) {
       </div>
 
       {/* Bagian Form (Mobile: flex-col urutan kedua) */}
-      <form onSubmit={handleSubmit} class="flex flex-col gap-4 p-8 bg-surface md:w-1/2">
+      <form onSubmit={handleSubmit} class="flex   flex-col gap-4 p-8 bg-surface md:w-1/2">
         <h3 class="text-xl font-semibold text-ink">
           {isRegister() ? "Register Store" : "Login Store"}
         </h3>
@@ -98,7 +110,23 @@ export function AuthForm(props: AuthFormProps) {
         >
           {props.isLoading ? "Memproses..." : isRegister() ? "Daftar Sekarang" : "Masuk"}
         </button>
+
+
+{/* Tombol Connected Link: hanya tampil jika props.linkConnected bernilai truthy (bukan null/kosong) */}
+        <div class="pt-3 mt-1 border-t border-line flex flex-col items-center gap-2">
+        <span class="text-xs text-muted">
+        {isRegister() ? "Sudah memiliki akun?" : "Belum memiliki akun?"}
+        </span>
+        <a
+        href={linkConnected}
+        class="w-full py-2 px-4 text-center text-sm font-medium text-ink bg-main hover:bg-secondary/20 border border-line rounded-lg transition-colors"
+        >
+        {isRegister() ? "Masuk ke Akun" : "Daftar Akun Baru"}
+        </a>
+        </div>
       </form>
+
+       
     </div>
   );
 }

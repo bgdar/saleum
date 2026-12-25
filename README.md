@@ -15,7 +15,7 @@
 - `godotenv` : untuk mengload env
 - `cors` (github.com/gin-contrib/cors) : untuk mengatur cors origin , hak akses halaman di model dev
 - `aws dynamo db` : database di aws free plant ( 24 Gb ), bentuk No Sql
-
+- `jwt` ( v5 ) : untuk authentikasi Login sesi
 - `bcrypt` : hashing algoritma untu engkripsi _**password**_
 
 - `websocket` ( comming soon ) :

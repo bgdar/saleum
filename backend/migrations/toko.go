@@ -2,8 +2,12 @@ package migrations
 
 import (
 	"context"
+	"errors"
+	"fmt"
+	"log"
 	"saleum/db"
 	"saleum/types/dbtype"
+	"time"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"

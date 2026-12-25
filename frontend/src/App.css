@@ -1,5 +1,4 @@
-@import 'tailwindcss';
-
+@import "tailwindcss";
 
 @theme {
   --color-main: var(--bg-main);
@@ -12,34 +11,144 @@
   --color-line: var(--border-color);
 }
 
-
 @layer base {
-     /* TEMA TERANG */
+  /* TEMA TERANG */
   :root {
-    --bg-main: #FFFBE6;        /* Cream hangat untuk background utama */
-    --bg-surface: #FFFFFF;     /* Putih bersih untuk card / modal */
-    --primary: #347928;        /* Forest Green untuk tombol utama & header */
-    --secondary: #C0EBA6;      /* Mint Green untuk badge, hover, & border */
-    --accent: #FCCD2A;         /* Golden Yellow untuk highlight & CTA sekunder */
-    
+    --bg-main: #fffbe6; /* Cream hangat untuk background utama */
+    --bg-surface: #ffffff; /* Putih bersih untuk card / modal */
+    --primary: #347928; /* Forest Green untuk tombol utama & header */
+    --secondary: #c0eba6; /* Mint Green untuk badge, hover, & border */
+    --accent: #fccd2a; /* Golden Yellow untuk highlight & CTA sekunder */
+
     /* Warna Teks & Garis (Disesuaikan agar kontras terbaca) */
-    --text-main: #1A2E18;      /* Hijau sangat gelap (pengganti hitam pekat) */
-    --text-muted: #4E664B;     /* Hijau keabu-abuan untuk subteks */
-    --border-color: #D5E8C8;   /* Garis tipis senada dengan secondary */
+    --text-main: #1a2e18; /* Hijau sangat gelap (pengganti hitam pekat) */
+    --text-muted: #4e664b; /* Hijau keabu-abuan untuk subteks */
+    --border-color: #d5e8c8; /* Garis tipis senada dengan secondary */
   }
 
-     /* TEMA GELAP */
+  /* TEMA GELAP */
   [data-theme="dark"] {
-    --bg-main: #0F1A11;        /* Hijau hutan malam sangat gelap */
-    --bg-surface: #17271A;     /* Hijau gelap lembut untuk card / navbar */
-    --primary: #57B847;        /* Hijau lebih cerah agar menyala di background gelap */
-    --secondary: #244721;      /* Hijau lumut gelap untuk badge & background hover */
-    --accent: #FAD02C;         /* Kuning hangat yang tetap kontras tanpa menyilaukan */
-    
+    --bg-main: #0f1a11; /* Hijau hutan malam sangat gelap */
+    --bg-surface: #17271a; /* Hijau gelap lembut untuk card / navbar */
+    --primary: #57b847; /* Hijau lebih cerah agar menyala di background gelap */
+    --secondary: #244721; /* Hijau lumut gelap untuk badge & background hover */
+    --accent: #fad02c; /* Kuning hangat yang tetap kontras tanpa menyilaukan */
+
     /* Warna Teks & Garis */
-    --text-main: #F4F9F0;      /* Putih kehijauan lembut (nyaman di mata) */
-    --text-muted: #9EB89B;     /* Hijau sage redup untuk subteks */
-    --border-color: #263E28;   /* Garis pembatas gelap yang halus */
+    --text-main: #f4f9f0; /* Putih kehijauan lembut (nyaman di mata) */
+    --text-muted: #9eb89b; /* Hijau sage redup untuk subteks */
+    --border-color: #263e28; /* Garis pembatas gelap yang halus */
+  }
+
+  /* GAYA DESAIN: CRISP MINIMAL */
+  :root,
+  [data-style="crisp"] {
+    /* minimalis tampa glow , shadow ringan , no radius  */
+    --font-ui: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --radius-ui: 0px;
+    --border-w: 1px;
+    --shadow-ui: 0 2px 6px rgba(26, 46, 24, 0.08);
+    --shadow-active: 0 1px 2px rgba(26, 46, 24, 0.08);
+    --move-active: translateY(1px);
+    --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+    --duration-ui: 150ms;
+    --img-rendering: auto;
+  }
+  [data-theme="dark"][data-style="crisp"] {
+    --shadow-ui: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-active: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+  [data-style="pixel"] {
+    /* (Sudut siku tegas + bayangan kotak/offset tanpa blur) */
+    --font-ui: "Silkscreen", ui-monospace, monospace;
+    --radius-ui: 0px;
+    --border-w: 2px;
+    --shadow-ui: 4px 4px 0px var(--text-main);
+    --shadow-active: 1px 1px 0px var(--text-main);
+    --move-active: translate(3px, 3px);
+    --ease-ui: steps(2, end);
+    --duration-ui: 80ms;
+    --img-rendering: pixelated;
+  }
+  /* Sedikit penegasan pada mode pixel */
+  [data-style="pixel"] .nav-tree-branch {
+    margin-left: 1rem;
+    padding-left: 1rem;
+  }
+
+  [data-style="pixel"] .nav-tree-item::before {
+    left: -1rem;
+    width: 0.75rem;
   }
 }
 
+/* STYLE UTILITY  */
+.style-box {
+  border-radius: var(--style-radius);
+  border-width: var(--style-border-w);
+  border-style: solid;
+  border-color: var(--border-color);
+  box-shadow: var(--style-shadow);
+  transition:
+    transform var(--style-duration) var(--style-ease),
+    box-shadow var(--style-duration) var(--style-ease),
+    background-color var(--style-duration) var(--style-ease);
+}
+
+.style-btn {
+  border-radius: var(--style-radius);
+  border-width: var(--style-border-w);
+  border-style: solid;
+  border-color: var(--text-main);
+  box-shadow: var(--style-shadow);
+  transition:
+    transform var(--style-duration) var(--style-ease),
+    box-shadow var(--style-duration) var(--style-ease);
+}
+
+.style-btn:hover {
+  box-shadow: var(--style-shadow-hover);
+}
+
+.style-btn:active {
+  box-shadow: var(--style-shadow-active);
+  transform: translate(var(--style-press-y), var(--style-press-y));
+}
+
+.style-pill {
+  border-radius: var(--style-radius);
+  border-width: var(--style-border-w);
+  border-style: solid;
+  border-color: var(--border-color);
+}
+
+.style-img {
+  border-radius: var(--style-radius);
+  image-rendering: var(--style-img-render);
+}
+
+/* NAVBAR VERTIKAL & GARIS PUTUS-PUTUS REKURSIF */
+.nav-tree-branch {
+  position: relative;
+  margin-left: 0.875rem; /* indentasi masuk ke dalam */
+  padding-left: 0.875rem;
+  border-left-style: dashed;
+  border-left-width: var(--style-border-w);
+  border-left-color: var(--border-color);
+}
+.nav-tree-item {
+  position: relative;
+}
+
+/* Konektor horizontal putus-putus dari garis vertikal ke tiap sub-item */
+.nav-tree-item::before {
+  content: "";
+  position: absolute;
+  left: -0.875rem;
+  top: 50%;
+  width: 0.625rem;
+  border-top-style: dashed;
+  border-top-width: var(--style-border-w);
+  border-top-color: var(--border-color);
+  transform: translateY(-50%);
+}

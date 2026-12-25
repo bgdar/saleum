@@ -1,4 +1,4 @@
-package api
+package usersapi
 
 import (
 	"errors"
@@ -6,8 +6,9 @@ import (
 	"net/http"
 	"saleum/db"
 	"saleum/repository"
-	"saleum/types/auth"
 	"saleum/types/dbtype"
+	middlewaretype "saleum/types/middlewareType"
+	"time"
 	"uuid"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
@@ -15,14 +16,15 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
 	"github.com/gin-gonic/gin"
+	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
 )
 
-func loginStore(c *gin.Context) {
+func LoginStore(c *gin.Context) {
 
-	log.Println("request : ", c.Request.Body)
+	log.Println("Request data : ",c.Request.Body)
 
-	var req auth.AuthRequest
+	var req middlewaretype.AuthRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Username dan password wajib diisi"})
 		return
@@ -46,14 +48,39 @@ func loginStore(c *gin.Context) {
 		return
 	}
 
+	// Tentukan waktu kedaluwarsa token (1 jam dari sekarang)
+	expirationTime := time.Now().Add(1 * time.Hour)
+
+	claims := &middlewaretype.JwtAuthClaims{
+		UserID:   user.ID,
+		Username: req.Username, // simpan username ke dalam token
+
+		RegisteredClaims: jwt.RegisteredClaims{
+			ExpiresAt: jwt.NewNumericDate(expirationTime), // waktu kedaluwarsa
+			IssuedAt:  jwt.NewNumericDate(time.Now()),
+		},
+	}
+
+	// Buat token baru dengan metode tanda tangan HMAC SHA256 | Untuk HS256, key adalah string biasa atau []byte
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+
+	// Tanda tangani token dengan secret key
+	tokenString, err := token.SignedString(middlewaretype.JwtSalaumKey)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "could not create token"})
+		return
+	}
+
 	c.JSON(http.StatusOK, gin.H{
 		"message": "Login berhasil",
-		"data":    user,
+		"user":    user,
+		"expires": expirationTime,
+		"token":   tokenString,
 	})
 }
 
-func registerStore(c *gin.Context) {
-	var req auth.AuthRequest
+func RegisterStore(c *gin.Context) {
+	var req middlewaretype.AuthRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Input tidak valid: " + err.Error()})
 		return
@@ -100,16 +127,30 @@ func registerStore(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal menyimpan user ke database"})
 		return
 	}
+	// ----------- Pembuatan JWT Token (Auto-Login setelah Register) -----------
+	expirationTime := time.Now().Add(1 * time.Hour)
+
+	claims := &middlewaretype.JwtAuthClaims{
+		UserID:   newUser.ID,
+		Username: newUser.Username,
+		RegisteredClaims: jwt.RegisteredClaims{
+			ExpiresAt: jwt.NewNumericDate(expirationTime),
+			IssuedAt:  jwt.NewNumericDate(time.Now()),
+		},
+	}
+
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+	tokenString, err := token.SignedString(middlewaretype.JwtSalaumKey)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Registrasi berhasil, namun gagal membuat token"})
+		return
+	}
 
 	// Field Password otomatis tidak ikut terkirim berkat tag `json:"-"` pada dbtype.User
 	c.JSON(http.StatusCreated, gin.H{
 		"message": "Registrasi berhasil",
 		"data":    newUser,
+		"expires": expirationTime,
+		"token":   tokenString,
 	})
-}
-
-func GroubRouterUser(route *gin.RouterGroup) {
-	route.POST("login", loginStore)
-	route.POST("register", registerStore)
-
 }

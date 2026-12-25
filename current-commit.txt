@@ -1,4 +1,13 @@
-fist project setup route / database 
-- add : menambha folder BackEnd projek menggunakan Gin-Gonic ( golang ) + aws dynamo setup projek 
-- add : menambha FrontEnd Folder with solid js ( typescript ) + router + tailwindcss + solid icon , menggunakan runtime `bun`
--add : login and register di back dan front
+commit #2 , update stucture and add some data and add jwt
+- update : folder api backeEnd/api , setiap api di pisahkan berdasakra structure HTTP file
+- update : menambhakan configurasi auth sisi client dan server , mengguakna JWT , dan menyimapn di localstorage browser untuk di client
+- update : penyesuian halaman dashboard , di user dan saudagar 
+- add : menambah handle api ( get , post , put , delete patch ) di backend
+- add : menambhakan handle api ( get , post , put , delete patch ) di frontend 
+- add : menambah fist execalidraw tahapan desain app 
+- add : fisrt desian dashboard
+- fix : handle auth data yang di krim dari server ( api json )di login 
+- update : menambah layout dengan memanggil naam folder di root projek untuk saudagar dan user , serta desian mobile dan desktop untuk navbar
+- add : menambah component btn mobile menu nantik kedepanya akan ada di saudagar juga
+- add : memberikan filder untuk skkip halaman yang tidka membutuh data pada suatu child
+- update : update auth bagaiaman sesion data token di local di handle s

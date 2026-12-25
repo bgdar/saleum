@@ -1,0 +1,12 @@
+[
+  {
+    "id": "crisp",
+    "label": "Crisp Minimal",
+    "description": "Sudut siku tanpa radius, shadow ringan, dan tanpa glow."
+  },
+  {
+    "id": "pixel",
+    "label": "Pixel Art",
+    "description": "Sudut tegas, hard offset shadow tanpa blur, dan nuansa pixel."
+  }
+]

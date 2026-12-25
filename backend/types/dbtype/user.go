@@ -14,7 +14,7 @@ type User struct {
 
 	Password string `json:"-" dynamodbav:"password"`
 
-	Email *string `dynamodbav:"email,omitempty"` // Bisa bernilai nil atau pointer ke string
+	Email *string `json:"email" dynamodbav:"email,omitempty"` // Bisa bernilai nil atau pointer ke string
 
 }
 
@@ -22,4 +22,5 @@ type Saudagar struct {
 	// Diekspor (huruf besar) & inline agar field User rata (flat) di item DynamoDB
 	User `dynamodbav:",inline"`
 	Role string `json:"role" dynamodbav:"role"`
+	// ids string `json:"ids"` // id saudagar
 }

@@ -1,8 +1,9 @@
 
 import { createSignal } from "solid-js";
 import { User } from "../../../../types/user";
+import { loginStore } from "../../../../api/users/post";
 import { AuthForm } from "../../../../components/authForm";
-import { loginStore } from "../../../../api/users/auth";
+import { saveAuthSession } from "../../../../helpers/localStorage";
 
 export default function LoginPage() {
   const [loading, setLoading] = createSignal(false);
@@ -15,9 +16,15 @@ export default function LoginPage() {
 
     try {
       const user = await loginStore(username, password);
-      setCurrentUser(user);
-      console.log("Login berhasil:", user);
+      setCurrentUser(user.user);
+      saveAuthSession(user);
+
       // Lanjutkan redirect ke dashboard jika perlu
+      setTimeout(() => {
+
+        window.location.href = "/user"
+      }, 2000)
+
     } catch (err: any) {
       setError(err.message || "Terjadi kesalahan saat login.");
     } finally {
